@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#EDEAE2;}
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar{width:0;height:0;}
+  @keyframes wv-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes wv-fade-up { from{opacity:0; transform:translate(-50%,8px)} to{opacity:1; transform:translate(-50%,0)} }
+  input, select, button { font-family: 'Inter','Noto Sans Thai',sans-serif; }
+</style>
+</helmet>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6 10.2V20h5v-5.5h2V20h5v-9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 9a5.5 5.5 0 0 1 11 0c0 4.2 1.4 5.6 2 6.3H4.5c.6-.7 2-2.1 2-6.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.7 18.3a2.3 2.3 0 0 0 4.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M5.8 5.8l2.1 2.1M16.1 16.1l2.1 2.1M18.2 5.8l-2.1 2.1M7.9 16.1l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20 15.5 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.2L8.8 5.8h6.4L16.8 8H20v11H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.2" y="4.5" width="17.6" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.6" cy="9.6" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 16.8 8.8 12l3.6 3.6 2.8-2.8L20.5 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9 17l10-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 2.5 20h19Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.3h5V7M6.5 7 7.4 20h9.2l.9-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4.2L18.4 9.8l-4.2-4.2L4.5 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4.5v11M8.3 8.2 12 4.5l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 13.5V19h13v-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 8.9M19.5 5v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15.1M4.5 19v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.3 19 6v6c0 4.8-3.1 7.9-7 9.2-3.9-1.3-7-4.4-7-9.2V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.7 12h16.6M12 3.7c2.4 2.2 2.4 14.4 0 16.6M12 3.7c-2.4 2.2-2.4 14.4 0 16.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5.5 8 12l7 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5.5 16 12l-7 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V12l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 12h4.3l1.8 2.8h3.8l1.8-2.8H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 6.5h14.4L20 18.5H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.3h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 19.5c1-3.3 3.9-5 7.2-5s6.2 1.7 7.2 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9.5 4.5h-4v15h4M15.5 8l4 4-4 4M9.5 12h9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:36px 20px 80px;font-family:'Inter','Noto Sans Thai',sans-serif;">
+
+  <div style="max-width:640px;text-align:center;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:inline-flex;align-self:center;align-items:center;gap:8px;color:#0F2A44;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;">
+      <svg width="16" height="16" style="color:#C9A227"><use href="#i-shield"></use></svg>
+      {{ T.brandTh }} · {{ T.brandEn }}
+    </div>
+    <h1 style="margin:0;font-size:22px;line-height:1.5;color:#16232E;font-weight:700;">{{ T.appDocTitle }}</h1>
+    <p style="margin:0;font-size:14.5px;line-height:1.9;color:#64717C;">{{ T.appDocSubtitle }}</p>
+  </div>
+
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ toggleLangFn }}" style="display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid rgba(15,42,68,0.18);background:#fff;color:#16232E;font-size:13px;font-weight:600;cursor:pointer;">
+      <svg width="15" height="15"><use href="#i-globe"></use></svg>
+      {{ lang }}
+    </button>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ setDesktopView }}" style="display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid rgba(15,42,68,0.18);background:#fff;color:#16232E;font-size:13px;font-weight:600;cursor:pointer;">
+        <svg width="15" height="15"><use href="#i-desktop"></use></svg>
+        {{ T.desktop.title }}
+      </button>
+    </sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ setMobileView }}" style="display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid rgba(15,42,68,0.18);background:#fff;color:#16232E;font-size:13px;font-weight:600;cursor:pointer;">
+        <svg width="15" height="15"><use href="#i-phone"></use></svg>
+        {{ T.desktop.backToMobile }}
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ true }}">
+  <div style="width:390px;border:9px solid #0A1420;border-radius:46px;background:#0A1420;box-shadow:0 34px 60px -22px rgba(15,42,68,0.4);">
+    <div style="background:#FBFAF6;border-radius:37px;overflow:hidden;height:844px;display:flex;flex-direction:column;position:relative;">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:13px;font-weight:600;color:#16232E;flex:none;">
+        <span>9:41</span>
+        <span style="letter-spacing:.14em;font-size:10px;color:#64717C;">WARRANTY SAFE</span>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;">
+
+        <!-- ONBOARDING -->
+        <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}" data-screen-label="แนะนำแอป">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px 32px;gap:18px;">
+            <div style="width:88px;height:88px;border-radius:50%;border:2px solid #C9A227;display:flex;align-items:center;justify-content:center;background:#FBF6E6;">
+              <svg width="38" height="38" style="color:#0F2A44"><use href="#i-shield"></use></svg>
+            </div>
+            <h1 style="margin:0;font-size:25px;line-height:1.5;font-weight:700;color:#16232E;">{{ T.onboarding.title }}</h1>
+            <p style="margin:0;font-size:15px;line-height:1.9;color:#64717C;">{{ T.onboarding.subtitle }}</p>
+            <button onClick="{{ goSignup }}" style="width:100%;margin-top:8px;padding:15px;border:none;border-radius:14px;background:#0F2A44;color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;">{{ T.onboarding.ctaStart }}</button>
+            <button onClick="{{ goLogin }}" style="background:none;border:none;color:#0F2A44;font-size:14px;font-weight:600;cursor:pointer;padding:6px;">{{ T.onboarding.haveAccount }}</button>
+          </div>
+        </sc-if>
+
+        <!-- LOGIN -->
+        <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}" data-screen-label="เข้าสู่ระบบ">
+          <div style="flex:1;display:flex;flex-direction:column;padding:20px 28px 32px;gap:16px;">
+            <button onClick="{{ goOnboarding }}" style="align-self:flex-start;background:none;border:none;padding:6px;cursor:pointer;color:#16232E;"><svg width="22" height="22"><use href="#i-chevron-left"></use></svg></button>
+            <div>
+              <h1 style="margin:0 0 6px;font-size:23px;font-weight:700;color:#16232E;">{{ T.login.title }}</h1>
+              <p style="margin:0;font-size:14.5px;line-height:1.85;color:#64717C;">{{ T.login.subtitle }}</p>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#16232E;">{{ T.login.emailLabel }}
+              <input type="email" placeholder="{{ T.login.emailPh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14.5px;color:#16232E;"/>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#16232E;">{{ T.login.passLabel }}
+              <input type="password" placeholder="{{ T.login.passPh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14.5px;color:#16232E;"/>
+            </label>
+            <button style="align-self:flex-end;background:none;border:none;color:#8A5A12;font-size:13px;font-weight:600;cursor:pointer;padding:2px;">{{ T.login.forgot }}</button>
+            <button onClick="{{ doLogin }}" style="width:100%;padding:15px;border:none;border-radius:14px;background:#0F2A44;color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;">{{ T.login.cta }}</button>
+            <button onClick="{{ goSignup }}" style="align-self:center;background:none;border:none;color:#0F2A44;font-size:14px;font-weight:600;cursor:pointer;">{{ T.login.noAccount }}</button>
+          </div>
+        </sc-if>
+
+        <!-- SIGNUP -->
+        <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}" data-screen-label="สมัครสมาชิก">
+          <div style="flex:1;display:flex;flex-direction:column;padding:20px 28px 32px;gap:16px;">
+            <button onClick="{{ goOnboarding }}" style="align-self:flex-start;background:none;border:none;padding:6px;cursor:pointer;color:#16232E;"><svg width="22" height="22"><use href="#i-chevron-left"></use></svg></button>
+            <div>
+              <h1 style="margin:0 0 6px;font-size:23px;font-weight:700;color:#16232E;">{{ T.signup.title }}</h1>
+              <p style="margin:0;font-size:14.5px;line-height:1.85;color:#64717C;">{{ T.signup.subtitle }}</p>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#16232E;">{{ T.signup.nameLabel }}
+              <input type="text" placeholder="{{ T.signup.namePh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14.5px;color:#16232E;"/>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#16232E;">{{ T.login.emailLabel }}
+              <input type="email" placeholder="{{ T.login.emailPh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14.5px;color:#16232E;"/>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#16232E;">{{ T.login.passLabel }}
+              <input type="password" placeholder="{{ T.login.passPh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14.5px;color:#16232E;"/>
+            </label>
+            <p style="margin:0;font-size:12px;line-height:1.8;color:#8B95A0;">{{ T.signup.terms }}</p>
+            <button onClick="{{ doSignup }}" style="width:100%;padding:15px;border:none;border-radius:14px;background:#0F2A44;color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;">{{ T.signup.cta }}</button>
+            <button onClick="{{ goLogin }}" style="align-self:center;background:none;border:none;color:#0F2A44;font-size:14px;font-weight:600;cursor:pointer;">{{ T.signup.haveAccount }}</button>
+          </div>
+        </sc-if>
+
+        <!-- HOME -->
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}" data-screen-label="หน้าหลัก">
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="padding:8px 20px 14px;display:flex;flex-direction:column;gap:10px;flex:none;">
+              <div>
+                <h1 style="margin:0;font-size:21px;font-weight:700;color:#16232E;">{{ T.home.title }}</h1>
+                <p style="margin:2px 0 0;font-size:13px;color:#64717C;">{{ summaryLabel }}</p>
+              </div>
+              <div style="position:relative;">
+                <svg width="17" height="17" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8B95A0;"><use href="#i-search"></use></svg>
+                <input value="{{ search }}" onChange="{{ setSearchFn }}" placeholder="{{ home.searchPh }}" style="width:100%;padding:12px 14px 12px 38px;border-radius:12px;border:1px solid rgba(15,42,68,0.13);font-size:14px;color:#16232E;background:#fff;"/>
+              </div>
+              <button onClick="{{ startScanFn }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:13px;border:1.5px solid #C9A227;background:#FBF6E6;color:#0F2A44;font-size:14.5px;font-weight:600;cursor:pointer;">
+                <svg width="18" height="18"><use href="#i-camera"></use></svg>
+                {{ T.home.scanCta }}
+              </button>
+            </div>
+
+            <div style="flex:1;overflow-y:auto;padding:0 20px 24px;display:flex;flex-direction:column;gap:20px;">
+              <sc-if value="{{ searchEmpty }}" hint-placeholder-val="{{ false }}" data-screen-label="สถานะว่าง">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:48px 20px;">
+                  <svg width="46" height="46" style="color:#B7C0C8"><use href="#i-inbox"></use></svg>
+                  <h2 style="margin:0;font-size:16px;font-weight:700;color:#16232E;">{{ T.empty.title }}</h2>
+                  <p style="margin:0;font-size:13.5px;line-height:1.85;color:#64717C;">{{ T.empty.subtitle }}</p>
+                  <button onClick="{{ clearSearchFn }}" style="margin-top:6px;padding:10px 20px;border-radius:11px;border:1px solid rgba(15,42,68,0.18);background:#fff;color:#0F2A44;font-size:13.5px;font-weight:600;cursor:pointer;">{{ T.empty.clearBtn }}</button>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ hasReview }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#3C4C5C;text-transform:uppercase;">{{ T.home.groupReview }} · {{ counts.review }}</div>
+                  <sc-for list="{{ grouped.review }}" as="item" hint-placeholder-count="1">
+                    <div onClick="{{ item.onOpen }}" style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;">
+                      <img src="{{ item.photo }}" alt="ภาพใบเสร็จ" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid rgba(15,42,68,0.08);"/>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-size:14.5px;font-weight:600;color:#16232E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayName }}</div>
+                        <div style="font-size:12.5px;color:#64717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayStore }}</div>
+                      </div>
+                      <div style="text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                        <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:{{ item.statusBg }};color:{{ item.statusFg }};">{{ item.statusLabel }}</span>
+                        <svg width="16" height="16" style="color:#B7C0C8"><use href="#i-chevron-right"></use></svg>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ hasExpiring }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#8A5A12;text-transform:uppercase;">{{ T.home.groupExpiring }} · {{ counts.expiring }}</div>
+                  <sc-for list="{{ grouped.expiring }}" as="item" hint-placeholder-count="1">
+                    <div onClick="{{ item.onOpen }}" style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;">
+                      <img src="{{ item.photo }}" alt="ภาพใบเสร็จ" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid rgba(15,42,68,0.08);"/>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-size:14.5px;font-weight:600;color:#16232E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayName }}</div>
+                        <div style="font-size:12.5px;color:#64717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayStore }}</div>
+                      </div>
+                      <div style="text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                        <span style="font-size:12px;font-weight:700;color:{{ item.statusFg }};">{{ item.daysLabel }}</span>
+                        <svg width="16" height="16" style="color:#B7C0C8"><use href="#i-chevron-right"></use></svg>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#2F6B4F;text-transform:uppercase;">{{ T.home.groupActive }} · {{ counts.active }}</div>
+                  <sc-for list="{{ grouped.active }}" as="item" hint-placeholder-count="2">
+                    <div onClick="{{ item.onOpen }}" style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;">
+                      <img src="{{ item.photo }}" alt="ภาพใบเสร็จ" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid rgba(15,42,68,0.08);"/>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-size:14.5px;font-weight:600;color:#16232E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayName }}</div>
+                        <div style="font-size:12.5px;color:#64717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayStore }}</div>
+                      </div>
+                      <div style="text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                        <span style="font-size:12px;font-weight:600;color:#64717C;">{{ item.daysLabel }}</span>
+                        <svg width="16" height="16" style="color:#B7C0C8"><use href="#i-chevron-right"></use></svg>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ hasExpired }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#9C3B2E;text-transform:uppercase;">{{ T.home.groupExpired }} · {{ counts.expired }}</div>
+                  <sc-for list="{{ grouped.expired }}" as="item" hint-placeholder-count="1">
+                    <div onClick="{{ item.onOpen }}" style="display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;opacity:.82;">
+                      <img src="{{ item.photo }}" alt="ภาพใบเสร็จ" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid rgba(15,42,68,0.08);filter:grayscale(.3);"/>
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-size:14.5px;font-weight:600;color:#16232E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayName }}</div>
+                        <div style="font-size:12.5px;color:#64717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayStore }}</div>
+                      </div>
+                      <div style="text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                        <span style="font-size:11px;font-weight:700;color:#9C3B2E;">{{ item.statusLabel }}</span>
+                        <svg width="16" height="16" style="color:#B7C0C8"><use href="#i-chevron-right"></use></svg>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- DETAIL -->
+        <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}" data-screen-label="รายละเอียด">
+          <sc-if value="{{ selectedItem }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;flex:none;">
+                <button onClick="{{ backFromDetail }}" style="background:none;border:none;padding:4px;cursor:pointer;color:#16232E;"><svg width="22" height="22"><use href="#i-chevron-left"></use></svg></button>
+                <h1 style="margin:0;font-size:16px;font-weight:700;color:#16232E;">{{ T.detail.title }}</h1>
+              </div>
+              <div style="flex:1;overflow-y:auto;padding:0 20px 28px;display:flex;flex-direction:column;gap:16px;">
+                <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(15,42,68,0.1);">
+                  <img src="{{ selectedItem.photo }}" alt="ภาพถ่ายใบเสร็จ" style="width:100%;height:300px;object-fit:cover;display:block;"/>
+                  <span style="position:absolute;left:10px;bottom:10px;background:rgba(10,20,32,0.72);color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;">{{ selectedItem.sourceLabel }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:13px;background:{{ selectedItem.statusBg }};">
+                  <svg width="19" height="19" style="color:{{ selectedItem.statusFg }}"><use href="#i-clock"></use></svg>
+                  <div style="font-size:14px;font-weight:700;color:{{ selectedItem.statusFg }};">{{ selectedItem.statusLabel }} · {{ selectedItem.daysLabel }}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;">
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.recordId }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;font-family:monospace;">{{ selectedItem.id }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.product }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;text-align:right;">{{ selectedItem.displayName }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.store }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;text-align:right;">{{ selectedItem.displayStore }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.purchaseDate }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;">{{ selectedItem.purchaseDateLabel }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.warrantyPeriod }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;">{{ selectedItem.warrantyMonths }} {{ T.detail.monthsUnit }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.warrantyEnd }}</span><span style="font-size:13.5px;font-weight:700;color:#16232E;">{{ selectedItem.warrantyEndLabel }}</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="font-size:13px;color:#64717C;">{{ T.detail.confidence }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;">{{ selectedItem.confidence }}%</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:11px 0;"><span style="font-size:13px;color:#64717C;">{{ T.detail.addedAt }}</span><span style="font-size:13.5px;font-weight:600;color:#16232E;text-align:right;">{{ selectedItem.addedAtLabel }}</span></div>
+                </div>
+                <sc-if value="{{ selectedItem.lowConfidence }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:12px;background:#FBEAE7;">
+                    <svg width="17" height="17" style="color:#9C3B2E;flex:none;margin-top:1px;"><use href="#i-alert"></use></svg>
+                    <span style="font-size:13px;line-height:1.8;color:#9C3B2E;">{{ T.detail.lowConfidenceNote }}</span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ confirmDeleteId }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:13px;background:#FBEAE7;">
+                    <span style="font-size:13.5px;color:#9C3B2E;line-height:1.8;">{{ T.detail.deleteConfirm }}</span>
+                    <div style="display:flex;gap:10px;">
+                      <button onClick="{{ cancelDeleteFn }}" style="flex:1;padding:11px;border-radius:11px;border:1px solid rgba(156,59,46,0.3);background:#fff;color:#16232E;font-size:13.5px;font-weight:600;cursor:pointer;">{{ T.detail.deleteCancel }}</button>
+                      <button onClick="{{ confirmDeleteFn }}" style="flex:1;padding:11px;border-radius:11px;border:none;background:#9C3B2E;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;">{{ T.detail.deleteYes }}</button>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;gap:10px;margin-top:4px;">
+                  <button onClick="{{ editItemFn }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:13px;border:1px solid rgba(15,42,68,0.14);background:#fff;color:#16232E;font-size:12px;font-weight:600;cursor:pointer;">
+                    <svg width="18" height="18"><use href="#i-edit"></use></svg>{{ T.detail.editBtn }}
+                  </button>
+                  <button onClick="{{ exportFn }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:13px;border:1px solid rgba(15,42,68,0.14);background:#fff;color:#16232E;font-size:12px;font-weight:600;cursor:pointer;">
+                    <svg width="18" height="18"><use href="#i-share"></use></svg>{{ T.detail.exportBtn }}
+                  </button>
+                  <button onClick="{{ askDeleteFn }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:13px;border:1px solid rgba(156,59,46,0.25);background:#fff;color:#9C3B2E;font-size:12px;font-weight:600;cursor:pointer;">
+                    <svg width="18" height="18"><use href="#i-trash"></use></svg>{{ T.detail.deleteBtn }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <!-- SCAN -->
+        <sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}" data-screen-label="เพิ่ม-แก้ไขข้อมูล">
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;flex:none;">
+              <button onClick="{{ cancelScan }}" style="background:none;border:none;padding:4px;cursor:pointer;color:#16232E;"><svg width="20" height="20"><use href="#i-x"></use></svg></button>
+              <sc-if value="{{ isEditing }}" hint-placeholder-val="{{ false }}"><h1 style="margin:0;font-size:16px;font-weight:700;color:#16232E;">{{ T.scan.titleEdit }}</h1></sc-if>
+              <sc-if value="{{ isEditing }}" hint-placeholder-val="{{ true }}">
+              </sc-if>
+              <span style="width:20px;"></span>
+            </div>
+
+            <sc-if value="{{ scanIsCapture }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 30px;gap:22px;">
+                <div style="position:relative;width:260px;height:340px;background:#EFEAE0;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+                  <div style="position:absolute;top:14px;left:14px;width:26px;height:26px;border-top:3px solid #C9A227;border-left:3px solid #C9A227;border-radius:4px 0 0 0;"></div>
+                  <div style="position:absolute;top:14px;right:14px;width:26px;height:26px;border-top:3px solid #C9A227;border-right:3px solid #C9A227;border-radius:0 4px 0 0;"></div>
+                  <div style="position:absolute;bottom:14px;left:14px;width:26px;height:26px;border-bottom:3px solid #C9A227;border-left:3px solid #C9A227;border-radius:0 0 0 4px;"></div>
+                  <div style="position:absolute;bottom:14px;right:14px;width:26px;height:26px;border-bottom:3px solid #C9A227;border-right:3px solid #C9A227;border-radius:0 0 4px 0;"></div>
+                  <svg width="40" height="40" style="color:#9BA6AE"><use href="#i-camera"></use></svg>
+                </div>
+                <p style="margin:0;text-align:center;font-size:13.5px;line-height:1.85;color:#64717C;">{{ T.scan.captureHint }}</p>
+                <button onClick="{{ captureGoodFn }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border:none;border-radius:14px;background:#0F2A44;color:#fff;font-size:15px;font-weight:600;cursor:pointer;">
+                  <svg width="18" height="18"><use href="#i-camera"></use></svg>{{ T.scan.btnCamera }}
+                </button>
+                <button onClick="{{ openGallery }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:1px solid rgba(15,42,68,0.16);border-radius:14px;background:#fff;color:#16232E;font-size:14.5px;font-weight:600;cursor:pointer;">
+                  <svg width="18" height="18"><use href="#i-image"></use></svg>{{ T.scan.btnGallery }}
+                </button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ scanIsGallery }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1;display:flex;flex-direction:column;padding:8px 24px 24px;gap:16px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button onClick="{{ backToCapture }}" style="background:none;border:none;padding:2px;cursor:pointer;color:#16232E;"><svg width="20" height="20"><use href="#i-chevron-left"></use></svg></button>
+                  <h2 style="margin:0;font-size:15px;font-weight:700;color:#16232E;">{{ T.scan.galleryTitle }}</h2>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div onClick="{{ galleryPick1 }}" style="cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid rgba(15,42,68,0.1);"><img src="assets/receipt-6.png" style="width:100%;height:140px;object-fit:cover;display:block;"/></div>
+                  <div onClick="{{ galleryPick1 }}" style="cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid rgba(15,42,68,0.1);"><img src="assets/receipt-1.png" style="width:100%;height:140px;object-fit:cover;display:block;"/></div>
+                  <div onClick="{{ galleryPick1 }}" style="cursor:pointer;border-radius:12px;overflow:hidden;border:1px solid rgba(15,42,68,0.1);"><img src="assets/receipt-2.png" style="width:100%;height:140px;object-fit:cover;display:block;"/></div>
+                  <div onClick="{{ galleryPickBad }}" style="cursor:pointer;position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(15,42,68,0.1);">
+                    <img src="assets/receipt-5-blurry.png" style="width:100%;height:140px;object-fit:cover;display:block;"/>
+                    <span style="position:absolute;top:6px;right:6px;background:#FBF0DA;color:#8A5A12;font-size:9.5px;font-weight:700;padding:3px 6px;border-radius:6px;display:flex;align-items:center;gap:3px;"><svg width="10" height="10"><use href="#i-alert"></use></svg>{{ T.scan.galleryWarn }}</span>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ scanIsProcessing }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;">
+                <svg width="46" height="46" style="color:#C9A227;animation:wv-spin 1s linear infinite;"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="34 22" stroke-linecap="round"/></svg>
+                <p style="margin:0;font-size:14px;color:#64717C;text-align:center;">{{ T.scan.processingText }}</p>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ scanIsResult }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1;overflow-y:auto;padding:6px 24px 28px;display:flex;flex-direction:column;gap:14px;">
+                <sc-if value="{{ draftLowConf }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:12px;background:#FBF0DA;">
+                    <svg width="17" height="17" style="color:#8A5A12;flex:none;margin-top:1px;"><use href="#i-alert"></use></svg>
+                    <span style="font-size:12.5px;line-height:1.8;color:#8A5A12;">{{ T.scan.lowConfWarning }}</span>
+                  </div>
+                </sc-if>
+                <label style="display:flex;flex-direction:column;gap:6px;">
+                  <span style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#16232E;">{{ T.scan.resultStoreLabel }}
+                    <sc-if value="{{ draft.storeConfidence }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:#8A5A12;">{{ draft.storeConfidence }}%</span></sc-if>
+                  </span>
+                  <input value="{{ draft.store }}" onChange="{{ setDraftStore }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14px;color:#16232E;"/>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:6px;">
+                  <span style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#16232E;">{{ T.scan.resultDateLabel }}
+                    <sc-if value="{{ draft.dateConfidence }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:#8A5A12;">{{ draft.dateConfidence }}%</span></sc-if>
+                  </span>
+                  <input type="date" value="{{ draft.purchaseDate }}" onChange="{{ setDraftDate }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14px;color:#16232E;"/>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:6px;">
+                  <span style="font-size:13px;font-weight:600;color:#16232E;">{{ T.scan.resultProductLabel }}</span>
+                  <input value="{{ draft.product }}" onChange="{{ setDraftProduct }}" placeholder="{{ T.scan.resultProductPh }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14px;color:#16232E;"/>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:6px;">
+                  <span style="font-size:13px;font-weight:600;color:#16232E;">{{ T.scan.resultWarrantyLabel }}</span>
+                  <select value="{{ draft.warrantyMonths }}" onChange="{{ setDraftMonths }}" style="padding:13px 14px;border-radius:12px;border:1px solid rgba(15,42,68,0.16);font-size:14px;color:#16232E;background:#fff;">
+                    <option value="3">3 {{ T.detail.monthsUnit }}</option>
+                    <option value="6">6 {{ T.detail.monthsUnit }}</option>
+                    <option value="12">12 {{ T.detail.monthsUnit }}</option>
+                    <option value="24">24 {{ T.detail.monthsUnit }}</option>
+                    <option value="36">36 {{ T.detail.monthsUnit }}</option>
+                    <option value="60">60 {{ T.detail.monthsUnit }}</option>
+                  </select>
+                </label>
+                <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#F2F0E9;">
+                  <span style="font-size:13px;color:#64717C;">{{ T.scan.resultEndPreview }}</span>
+                  <span style="font-size:13.5px;font-weight:700;color:#16232E;">{{ warrantyPreview }}</span>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:4px;">
+                  <sc-if value="{{ isEditing }}" hint-placeholder-val="{{ false }}">
+                  </sc-if>
+                  <button onClick="{{ backToCapture }}" style="flex:1;padding:14px;border-radius:13px;border:1px solid rgba(15,42,68,0.16);background:#fff;color:#16232E;font-size:14px;font-weight:600;cursor:pointer;">{{ T.scan.retakeBtn }}</button>
+                  <button onClick="{{ saveDraftFn }}" disabled="{{ saveDisabled }}" style="flex:2;padding:14px;border-radius:13px;border:none;background:#0F2A44;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;opacity:{{ saveBtnOpacity }};">{{ saveBtnLabel }}</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ scanIsError }}" hint-placeholder-val="{{ false }}" data-screen-label="แสดงข้อผิดพลาด">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:16px;">
+                <svg width="52" height="52" style="color:#9C3B2E"><use href="#i-alert"></use></svg>
+                <h2 style="margin:0;font-size:18px;font-weight:700;color:#16232E;">{{ T.scan.errorTitle }}</h2>
+                <p style="margin:0;font-size:13.5px;line-height:1.9;color:#64717C;">{{ T.scan.errorBody }}</p>
+                <button onClick="{{ retryFromError }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:none;border-radius:13px;background:#0F2A44;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:8px;">
+                  <svg width="17" height="17"><use href="#i-refresh"></use></svg>{{ T.scan.errorRetry }}
+                </button>
+                <button onClick="{{ fallbackManualFn }}" style="width:100%;padding:13px;border:1px solid rgba(15,42,68,0.16);border-radius:13px;background:#fff;color:#16232E;font-size:14px;font-weight:600;cursor:pointer;">{{ T.scan.errorManual }}</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- NOTIFICATIONS -->
+        <sc-if value="{{ isNotifications }}" hint-placeholder-val="{{ false }}" data-screen-label="การแจ้งเตือน">
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="padding:8px 20px 12px;display:flex;flex-direction:column;gap:12px;flex:none;">
+              <h1 style="margin:0;font-size:20px;font-weight:700;color:#16232E;">{{ T.notif.title }}</h1>
+              <div style="display:flex;gap:8px;">
+                <button onClick="{{ setNotifAll }}" style="padding:8px 16px;border-radius:999px;border:1px solid rgba(15,42,68,0.15);background:{{ notifAllBg }};color:{{ notifAllFg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.notif.tabAll }}</button>
+                <button onClick="{{ setNotifUnread }}" style="padding:8px 16px;border-radius:999px;border:1px solid rgba(15,42,68,0.15);background:{{ notifUnreadBg }};color:{{ notifUnreadFg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.notif.tabUnread }} ({{ unreadCount }})</button>
+              </div>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:0 20px 24px;">
+              <sc-if value="{{ notifEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:60px 20px;">
+                  <svg width="46" height="46" style="color:#B7C0C8"><use href="#i-inbox"></use></svg>
+                  <h2 style="margin:0;font-size:16px;font-weight:700;color:#16232E;">{{ T.notif.emptyTitle }}</h2>
+                  <p style="margin:0;font-size:13.5px;line-height:1.85;color:#64717C;">{{ T.notif.emptySubtitle }}</p>
+                </div>
+              </sc-if>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="2">
+                  <div onClick="{{ n.onClick }}" style="display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;">
+                    <div style="width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:{{ n.iconBg }};">
+                      <svg width="17" height="17" style="color:{{ n.iconFg }}"><use href="{{ n.iconHref }}"></use></svg>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:13.5px;font-weight:600;color:#16232E;line-height:1.6;">{{ n.title }}</div>
+                      <div style="font-size:12.5px;color:#64717C;line-height:1.75;margin-top:2px;">{{ n.subtitle }}</div>
+                      <div style="font-size:11px;color:#9BA6AE;margin-top:4px;">{{ n.timeLabel }}</div>
+                    </div>
+                    <sc-if value="{{ n.read }}" hint-placeholder-val="{{ false }}"><span style="width:1px;"></span></sc-if>
+                    <sc-if value="{{ n.read }}" hint-placeholder-val="{{ true }}"><span style="width:8px;height:8px;border-radius:50%;background:#C9A227;flex:none;margin-top:4px;"></span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- SETTINGS -->
+        <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}" data-screen-label="ตั้งค่า">
+          <div style="flex:1;overflow-y:auto;padding:8px 20px 28px;display:flex;flex-direction:column;gap:20px;">
+            <h1 style="margin:0;font-size:20px;font-weight:700;color:#16232E;">{{ T.settings.title }}</h1>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);">
+              <div style="width:48px;height:48px;border-radius:50%;background:#0F2A44;color:#E7D9AE;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;">{{ userInitials }}</div>
+              <div>
+                <div style="font-size:14.5px;font-weight:600;color:#16232E;">{{ T.settings.userName }}</div>
+                <div style="font-size:12.5px;color:#64717C;">{{ T.settings.userEmail }}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#64717C;text-transform:uppercase;">{{ T.settings.sectionNotif }}</div>
+              <div style="padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);display:flex;flex-direction:column;gap:12px;">
+                <span style="font-size:13.5px;font-weight:600;color:#16232E;">{{ T.settings.remindLabel }}</span>
+                <div style="display:flex;gap:8px;">
+                  <button onClick="{{ setRemind30 }}" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(15,42,68,0.15);background:{{ remind30Bg }};color:{{ remind30Fg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.settings.remind30 }}</button>
+                  <button onClick="{{ setRemind60 }}" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(15,42,68,0.15);background:{{ remind60Bg }};color:{{ remind60Fg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.settings.remind60 }}</button>
+                </div>
+              </div>
+              <div style="padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);display:flex;align-items:center;gap:12px;">
+                <div style="flex:1;">
+                  <div style="font-size:13.5px;font-weight:600;color:#16232E;">{{ T.settings.backupLabel }}</div>
+                  <div style="font-size:12px;color:#64717C;line-height:1.8;margin-top:2px;">{{ T.settings.backupDesc }}</div>
+                </div>
+                <button onClick="{{ toggleBackupFn }}" style="width:44px;height:26px;border-radius:999px;border:none;background:{{ backupTrackBg }};position:relative;cursor:pointer;flex:none;">
+                  <span style="position:absolute;top:3px;left:{{ backupKnobPos }};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;"></span>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#64717C;text-transform:uppercase;">{{ T.settings.sectionLang }}</div>
+              <div style="padding:6px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);display:flex;gap:6px;">
+                <button onClick="{{ toggleLangFn }}" style="flex:1;padding:10px;border-radius:10px;border:none;background:{{ thBg }};color:{{ thFg }};font-size:13px;font-weight:700;cursor:pointer;">TH · ไทย</button>
+                <button onClick="{{ toggleLangFn }}" style="flex:1;padding:10px;border-radius:10px;border:none;background:{{ enBg }};color:{{ enFg }};font-size:13px;font-weight:700;cursor:pointer;">EN · English</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#64717C;text-transform:uppercase;">{{ T.settings.sectionAccount }}</div>
+              <button onClick="{{ logoutFn }}" style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;color:#16232E;font-size:13.5px;font-weight:600;">
+                <svg width="18" height="18"><use href="#i-logout"></use></svg>{{ T.settings.logout }}
+              </button>
+              <button onClick="{{ comingSoonFn }}" style="text-align:left;padding:6px;border:none;background:none;color:#9C3B2E;font-size:13px;font-weight:600;cursor:pointer;">{{ T.settings.deleteAccount }}</button>
+            </div>
+            <p style="margin:8px 0 0;text-align:center;font-size:11.5px;color:#9BA6AE;">{{ T.settings.version }}</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#16232E;color:#FBFAF6;font-size:13px;font-weight:500;padding:12px 18px;border-radius:12px;max-width:320px;text-align:center;animation:wv-fade-up .18s ease-out;box-shadow:0 12px 24px -8px rgba(0,0,0,0.35);">{{ toast.text }}</div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid rgba(15,42,68,0.08);padding:10px 24px 14px;">
+          <button onClick="{{ navHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#0F2A44;"><svg width="21" height="21"><use href="#i-home"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.home }}</span></button>
+          <button onClick="{{ navNotif }}" style="flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-bell"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.notif }}</span>
+            <sc-if value="{{ unreadCount }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:24%;width:8px;height:8px;border-radius:50%;background:#C9A227;"></span></sc-if>
+          </button>
+          <button onClick="{{ navSettings }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-gear"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.settings }}</span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isNotifications }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid rgba(15,42,68,0.08);padding:10px 24px 14px;">
+          <button onClick="{{ navHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-home"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.home }}</span></button>
+          <button onClick="{{ navNotif }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#0F2A44;"><svg width="21" height="21"><use href="#i-bell"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.notif }}</span></button>
+          <button onClick="{{ navSettings }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-gear"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.settings }}</span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid rgba(15,42,68,0.08);padding:10px 24px 14px;">
+          <button onClick="{{ navHome }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-home"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.home }}</span></button>
+          <button onClick="{{ navNotif }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#8B95A0;"><svg width="21" height="21"><use href="#i-bell"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.notif }}</span></button>
+          <button onClick="{{ navSettings }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:#0F2A44;"><svg width="21" height="21"><use href="#i-gear"></use></svg><span style="font-size:10.5px;font-weight:600;">{{ T.nav.settings }}</span></button>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- DESKTOP SHELL -->
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ false }}">
+    <div style="width:1280px;max-width:92vw;height:800px;border-radius:20px;overflow:hidden;box-shadow:0 34px 60px -22px rgba(15,42,68,0.35);display:flex;background:#FBFAF6;">
+      <div style="width:250px;flex:none;background:#0F2A44;padding:26px 18px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;color:#E7D9AE;font-weight:700;font-size:14px;padding:0 8px 20px;">
+          <svg width="18" height="18"><use href="#i-shield"></use></svg>{{ T.brandTh }}
+        </div>
+        <button onClick="{{ deskGoHome }}" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;border:none;cursor:pointer;background:{{ deskHomeBg }};color:{{ deskHomeFg }};font-size:13.5px;font-weight:600;"><svg width="18" height="18"><use href="#i-home"></use></svg>{{ T.nav.home }}</button>
+        <button onClick="{{ deskGoNotif }}" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;border:none;cursor:pointer;background:{{ deskNotifBg }};color:{{ deskNotifFg }};font-size:13.5px;font-weight:600;"><svg width="18" height="18"><use href="#i-bell"></use></svg>{{ T.notif.title }}
+          <sc-if value="{{ unreadCount }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;background:#C9A227;color:#0F2A44;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;">{{ unreadCount }}</span></sc-if>
+        </button>
+        <button onClick="{{ deskGoSettings }}" style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;border:none;cursor:pointer;background:{{ deskSettingsBg }};color:{{ deskSettingsFg }};font-size:13.5px;font-weight:600;"><svg width="18" height="18"><use href="#i-gear"></use></svg>{{ T.settings.title }}</button>
+        <div style="flex:1;"></div>
+        <button onClick="{{ toggleLangFn }}" style="display:flex;align-items:center;gap:8px;padding:11px;border-radius:11px;border:1px solid rgba(231,217,174,0.3);background:none;color:#E7D9AE;font-size:12.5px;font-weight:600;cursor:pointer;"><svg width="15" height="15"><use href="#i-globe"></use></svg>{{ lang }}</button>
+      </div>
+
+      <div style="flex:1;display:flex;overflow:hidden;">
+        <div style="flex:1;overflow-y:auto;padding:30px 34px;">
+          <sc-if value="{{ deskIsHome }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                <div>
+                  <h1 style="margin:0;font-size:22px;font-weight:700;color:#16232E;">{{ T.home.title }}</h1>
+                  <p style="margin:4px 0 0;font-size:13.5px;color:#64717C;">{{ summaryLabel }}</p>
+                </div>
+                <button onClick="{{ startScanFn }}" style="display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;border:1.5px solid #C9A227;background:#FBF6E6;color:#0F2A44;font-size:13.5px;font-weight:600;cursor:pointer;"><svg width="17" height="17"><use href="#i-camera"></use></svg>{{ T.home.scanCta }}</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;">
+                <sc-for list="{{ allItems }}" as="item" hint-placeholder-count="6">
+                  <div onClick="{{ item.onDeskSelect }}" style="border-radius:15px;background:#fff;border:1px solid rgba(15,42,68,0.08);overflow:hidden;cursor:pointer;">
+                    <img src="{{ item.photo }}" alt="ภาพใบเสร็จ" style="width:100%;height:130px;object-fit:cover;display:block;"/>
+                    <div style="padding:12px;display:flex;flex-direction:column;gap:4px;">
+                      <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:{{ item.statusBg }};color:{{ item.statusFg }};align-self:flex-start;">{{ item.statusLabel }}</span>
+                      <div style="font-size:13.5px;font-weight:600;color:#16232E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayName }}</div>
+                      <div style="font-size:12px;color:#64717C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.displayStore }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ deskIsNotif }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width:640px;display:flex;flex-direction:column;gap:14px;">
+              <h1 style="margin:0;font-size:22px;font-weight:700;color:#16232E;">{{ T.notif.title }}</h1>
+              <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="3">
+                <div onClick="{{ n.onClick }}" style="display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;">
+                  <div style="width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:{{ n.iconBg }};"><svg width="17" height="17" style="color:{{ n.iconFg }}"><use href="{{ n.iconHref }}"></use></svg></div>
+                  <div style="flex:1;"><div style="font-size:14px;font-weight:600;color:#16232E;">{{ n.title }}</div><div style="font-size:12.5px;color:#64717C;margin-top:2px;">{{ n.subtitle }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ deskIsSettings }}" hint-placeholder-val="{{ false }}">
+            <div style="max-width:520px;display:flex;flex-direction:column;gap:16px;">
+              <h1 style="margin:0;font-size:22px;font-weight:700;color:#16232E;">{{ T.settings.title }}</h1>
+              <div style="padding:16px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);display:flex;flex-direction:column;gap:12px;">
+                <span style="font-size:13.5px;font-weight:600;color:#16232E;">{{ T.settings.remindLabel }}</span>
+                <div style="display:flex;gap:8px;">
+                  <button onClick="{{ setRemind30 }}" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(15,42,68,0.15);background:{{ remind30Bg }};color:{{ remind30Fg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.settings.remind30 }}</button>
+                  <button onClick="{{ setRemind60 }}" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(15,42,68,0.15);background:{{ remind60Bg }};color:{{ remind60Fg }};font-size:13px;font-weight:600;cursor:pointer;">{{ T.settings.remind60 }}</button>
+                </div>
+              </div>
+              <button onClick="{{ logoutFn }}" style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:#fff;border:1px solid rgba(15,42,68,0.08);cursor:pointer;color:#16232E;font-size:13.5px;font-weight:600;"><svg width="18" height="18"><use href="#i-logout"></use></svg>{{ T.settings.logout }}</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ selectedItem }}" hint-placeholder-val="{{ false }}">
+          <div style="width:360px;flex:none;border-left:1px solid rgba(15,42,68,0.08);padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="margin:0;font-size:15px;font-weight:700;color:#16232E;">{{ T.detail.title }}</h2>
+              <button onClick="{{ deskClosePanel }}" style="background:none;border:none;cursor:pointer;color:#64717C;"><svg width="18" height="18"><use href="#i-x"></use></svg></button>
+            </div>
+            <img src="{{ selectedItem.photo }}" alt="ภาพถ่ายใบเสร็จ" style="width:100%;height:180px;object-fit:cover;border-radius:12px;"/>
+            <div style="font-size:15px;font-weight:700;color:#16232E;">{{ selectedItem.displayName }}</div>
+            <div style="font-size:12.5px;color:#64717C;">{{ selectedItem.displayStore }}</div>
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;background:{{ selectedItem.statusBg }};">
+              <span style="font-size:13px;font-weight:700;color:{{ selectedItem.statusFg }};">{{ selectedItem.statusLabel }} · {{ selectedItem.daysLabel }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="color:#64717C;">{{ T.detail.recordId }}</span><span style="font-weight:600;color:#16232E;font-family:monospace;">{{ selectedItem.id }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;border-bottom:1px solid rgba(15,42,68,0.08);"><span style="color:#64717C;">{{ T.detail.warrantyEnd }}</span><span style="font-weight:600;color:#16232E;">{{ selectedItem.warrantyEndLabel }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:8px 0;"><span style="color:#64717C;">{{ T.detail.confidence }}</span><span style="font-weight:600;color:#16232E;">{{ selectedItem.confidence }}%</span></div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <p style="max-width:500px;text-align:center;font-size:12px;color:#8B95A0;line-height:1.8;">{{ T.footerNote }}</p>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  static TODAY = new Date(2026, 6, 4);
+  static TH_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  static EN_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  static BASE_ITEMS = [
+    { id:'RCP-2025-0115-01', nameTh:'ตู้เย็น Samsung Family Hub 2 ประตู', nameEn:'Samsung Family Hub Fridge', store:'เพาเวอร์บาย สาขาเซ็นทรัลเวิลด์', storeEn:'Power Buy - CentralWorld', purchaseDate:'2025-01-15', warrantyMonths:24, confidence:96, needsReview:false, source:'camera', addedAt:'2025-01-15T14:22:00', photo:'assets/receipt-1.png' },
+    { id:'RCP-2025-0720-02', nameTh:'เครื่องซักผ้าฝาหน้า LG อินเวอร์เตอร์', nameEn:'LG Front-Load Washer', store:'โฮมโปร สาขารัตนาธิเบศร์', storeEn:'HomePro - Rattanathibet', purchaseDate:'2025-07-20', warrantyMonths:12, confidence:94, needsReview:false, source:'camera', addedAt:'2025-07-20T11:05:00', photo:'assets/receipt-2.png' },
+    { id:'RCP-2024-0610-03', nameTh:'ทีวี Sony Bravia 55 นิ้ว 4K', nameEn:'Sony Bravia 55" 4K TV', store:'บิ๊กซี สาขาลาดพร้าว', storeEn:'Big C - Lat Phrao', purchaseDate:'2024-06-10', warrantyMonths:24, confidence:91, needsReview:false, source:'gallery', addedAt:'2024-06-10T19:40:00', photo:'assets/receipt-3.png' },
+    { id:'RCP-2026-0501-04', nameTh:'แอร์ Daikin อินเวอร์เตอร์ 12000 BTU', nameEn:'Daikin Inverter AC 12000 BTU', store:'ไทวัสดุ สาขาบางนา', storeEn:'Thai Watsadu - Bang Na', purchaseDate:'2026-05-01', warrantyMonths:60, confidence:99, needsReview:false, source:'camera', addedAt:'2026-05-01T09:15:00', photo:'assets/receipt-4.png' },
+    { id:'RCP-2025-1225-05', nameTh:'ไมโครเวฟ Panasonic NN-ST', nameEn:'Panasonic Microwave NN-ST', store:'บิ๊กซี สาขาลาดพร้าว', storeEn:'Big C - Lat Phrao', purchaseDate:'2025-12-25', warrantyMonths:12, confidence:61, needsReview:true, source:'gallery', addedAt:'2025-12-25T16:52:00', photo:'assets/receipt-5-blurry.png' },
+    { id:'RCP-2026-0602-06', nameTh:'หม้อหุงข้าวดิจิทัล Sharp KS-COM', nameEn:'Sharp Digital Rice Cooker KS-COM', store:'เพาเวอร์บาย สาขาเซ็นทรัลลาดพร้าว', storeEn:'Power Buy - Central Lat Phrao', purchaseDate:'2026-06-02', warrantyMonths:12, confidence:98, needsReview:false, source:'camera', addedAt:'2026-06-02T13:08:00', photo:'assets/receipt-6.png' },
+  ];
+
+  state = {
+    lang: (typeof localStorage !== 'undefined' && localStorage.getItem('wsafe_lang')) || 'th',
+    screen: 'onboarding', viewport: 'mobile', desktopPane: 'home',
+    items: this.loadItems(),
+    selectedId: null, search: '', scanStep: 'capture', scanDraft: null, editingId: null,
+    notifRead: {}, notifFilter: 'all', toast: null, confirmDeleteId: null,
+    remindDays: 30, autoBackup: true,
+  };
+
+  loadItems() {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('wsafe_items') : null;
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return Component.BASE_ITEMS.map(it => ({ ...it }));
+  }
+  persist(items) { try { localStorage.setItem('wsafe_items', JSON.stringify(items)); } catch (e) {} }
+  set(patch) { this.setState(s => (typeof patch === 'function' ? patch(s) : patch)); }
+  go(screen) { this.set({ screen }); }
+  login() { this.set({ screen: 'home' }); }
+  logout() { this.set({ screen: 'onboarding' }); }
+
+  startScan() { this.set({ screen: 'scan', scanStep: 'capture', scanDraft: null, editingId: null }); }
+  captureGood(source) {
+    this.set({ scanStep: 'processing' });
+    setTimeout(() => this.set({ scanStep: 'result', scanDraft: {
+      store: 'ไทวัสดุ สาขาบางนา', storeEn: 'Thai Watsadu - Bang Na', storeConfidence: 95,
+      purchaseDate: '2026-07-04', dateConfidence: 98, product: '', warrantyMonths: 12, source, photo: 'assets/receipt-7.png'
+    } }), 1200);
+  }
+  captureBad() { this.set({ scanStep: 'processing' }); setTimeout(() => this.set({ scanStep: 'error' }), 1200); }
+  fallbackManual() { this.set({ scanStep: 'result', scanDraft: { store:'', storeEn:'', storeConfidence:null, purchaseDate:'', dateConfidence:null, product:'', warrantyMonths:12, source:'manual', photo:null } }); }
+  updateDraft(patch) { this.set(s => ({ scanDraft: { ...s.scanDraft, ...patch } })); }
+
+  saveDraft() {
+    let didSave = false;
+    this.setState(s => {
+      const d = s.scanDraft;
+      if (!d || !d.product || !d.product.trim()) return {};
+      didSave = true;
+      let items;
+      if (s.editingId) {
+        items = s.items.map(it => it.id === s.editingId ? { ...it, nameTh: d.product, nameEn: d.product, store: d.store, storeEn: d.storeEn || d.store, purchaseDate: d.purchaseDate, warrantyMonths: d.warrantyMonths } : it);
+      } else {
+        const newItem = { id: 'RCP-2026-0704-07', nameTh: d.product, nameEn: d.product, store: d.store, storeEn: d.storeEn || d.store, purchaseDate: d.purchaseDate, warrantyMonths: d.warrantyMonths,
+          confidence: Math.min(d.storeConfidence ?? 100, d.dateConfidence ?? 100),
+          needsReview: (d.storeConfidence != null && d.storeConfidence < 70) || (d.dateConfidence != null && d.dateConfidence < 70),
+          source: d.source, addedAt: '2026-07-04T14:32:00', photo: d.photo || 'assets/receipt-7.png' };
+        items = [newItem, ...s.items];
+      }
+      this.persist(items);
+      return { items, screen: 'home', scanStep: 'capture', scanDraft: null, editingId: null, toast: { msgKey: 'saved' } };
+    });
+    if (didSave) setTimeout(() => this.set({ toast: null }), 2600);
+  }
+
+  openDetail(id) { this.set({ screen: 'detail', selectedId: id }); }
+  editItem(id) {
+    const item = this.state.items.find(i => i.id === id);
+    if (!item) return;
+    this.set({ screen: 'scan', scanStep: 'result', editingId: id, scanDraft: {
+      store: item.store, storeEn: item.storeEn, storeConfidence: null, purchaseDate: item.purchaseDate, dateConfidence: null, product: item.nameTh, warrantyMonths: item.warrantyMonths, source: 'manual', photo: item.photo
+    } });
+  }
+  askDelete() { this.set({ confirmDeleteId: this.state.selectedId }); }
+  cancelDelete() { this.set({ confirmDeleteId: null }); }
+  confirmDelete() {
+    this.setState(s => {
+      const items = s.items.filter(i => i.id !== s.confirmDeleteId);
+      this.persist(items);
+      return { items, confirmDeleteId: null, screen: 'home', selectedId: null, toast: { msgKey: 'deleted' } };
+    });
+    setTimeout(() => this.set({ toast: null }), 2200);
+  }
+  exportItem() { this.set({ toast: { msgKey: 'exporting' } }); setTimeout(() => this.set({ toast: null }), 2200); }
+  comingSoon() { this.set({ toast: { msgKey: 'comingSoon' } }); setTimeout(() => this.set({ toast: null }), 2200); }
+  markNotifRead(id) { this.set(s => ({ notifRead: { ...s.notifRead, [id]: true } })); }
+  toggleLang() { this.setState(s => { const lang = s.lang === 'th' ? 'en' : 'th'; try { localStorage.setItem('wsafe_lang', lang); } catch (e) {} return { lang }; }); }
+  setRemindDays(d) { this.set({ remindDays: d }); }
+  toggleBackup() { this.set(s => ({ autoBackup: !s.autoBackup })); }
+
+  fmtDate(iso, lang) {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-').map(Number);
+    if (lang === 'th') return `${d} ${Component.TH_MONTHS[m - 1]} ${y + 543}`;
+    return `${Component.EN_MONTHS[m - 1]} ${d}, ${y}`;
+  }
+  fmtDateTime(iso, lang) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const datePart = this.fmtDate(iso.slice(0, 10), lang);
+    let h = d.getHours(); const min = String(d.getMinutes()).padStart(2, '0');
+    if (lang === 'th') return `${datePart} · ${String(h).padStart(2, '0')}:${min} น.`;
+    const ampm = h >= 12 ? 'PM' : 'AM'; let h12 = h % 12; if (h12 === 0) h12 = 12;
+    return `${datePart} · ${h12}:${min} ${ampm}`;
+  }
+  daysLeft(iso) { const d = new Date(iso + 'T00:00:00'); return Math.round((d - Component.TODAY) / 86400000); }
+  addMonths(iso, months) {
+    const [y, m, day] = iso.split('-').map(Number);
+    const d = new Date(y, m - 1 + months, day);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  warrantyEnd(item) { return this.addMonths(item.purchaseDate, item.warrantyMonths); }
+  statusFor(item) {
+    if (item.needsReview) return 'review';
+    const dl = this.daysLeft(this.warrantyEnd(item));
+    if (dl < 0) return 'expired';
+    if (dl <= 45) return 'expiring';
+    return 'active';
+  }
+  statusMeta(status, lang) {
+    const map = {
+      active: { label: lang === 'th' ? 'ปกติ' : 'Active', fg: '#2F6B4F', bg: '#E8F3EC' },
+      expiring: { label: lang === 'th' ? 'ใกล้หมดประกัน' : 'Expiring soon', fg: '#8A5A12', bg: '#FBF0DA' },
+      expired: { label: lang === 'th' ? 'หมดประกันแล้ว' : 'Expired', fg: '#9C3B2E', bg: '#FBEAE7' },
+      review: { label: lang === 'th' ? 'ต้องตรวจสอบ' : 'Needs review', fg: '#3C4C5C', bg: '#EAEEF2' },
+    };
+    return map[status];
+  }
+  sourceLabel(source, lang) {
+    const map = { camera: { th: 'ถ่ายจากกล้อง', en: 'Captured via camera' }, gallery: { th: 'เลือกจากอัลบั้ม', en: 'From photo library' }, manual: { th: 'กรอกข้อมูลเอง', en: 'Entered manually' } };
+    const e = map[source] || map.manual;
+    return lang === 'th' ? e.th : e.en;
+  }
+  daysLabelFor(dl, status, lang) {
+    if (status === 'expired') return lang === 'th' ? `หมดประกันแล้ว ${Math.abs(dl)} วัน` : `Expired ${Math.abs(dl)}d ago`;
+    if (status === 'review') return lang === 'th' ? 'รอตรวจสอบข้อมูล' : 'Needs review';
+    return lang === 'th' ? `เหลือ ${dl} วัน` : `${dl} days left`;
+  }
+
+  getT(lang) {
+    const th = lang === 'th';
+    return {
+      brandTh: 'ตู้เซฟประกัน', brandEn: 'Warranty Safe',
+      appDocTitle: th ? 'ถ่ายรูปใบเสร็จ ระบบอ่านวันซื้อและร้านค้าให้อัตโนมัติ' : 'Photograph a receipt — we read the purchase date and store for you',
+      appDocSubtitle: th ? 'ทดลองใช้งานจริงด้านล่าง: เข้าสู่ระบบ ดูของที่ยังอยู่ในประกัน แล้วลองสแกนใบเสร็จใหม่' : 'Try the real flow below: log in, review what is still under warranty, then scan a new receipt.',
+      footerNote: th ? 'ข้อมูลสินค้าและใบเสร็จในหน้านี้เป็นตัวอย่างสาธิต ภาพใบเสร็จสร้างขึ้นเพื่อการนำเสนอ' : 'Item and receipt data on this page are sample content for demonstration; receipt photos are generated for presentation.',
+      onboarding: {
+        title: th ? 'เก็บใบเสร็จ ไม่พลาดวันหมดประกัน' : 'Keep receipts. Never miss a warranty.',
+        subtitle: th ? 'ถ่ายรูปใบเสร็จ แอปอ่านวันที่ซื้อกับชื่อร้านให้อัตโนมัติ แล้วเตือนก่อนประกันหมด' : 'Snap a photo — we read the purchase date and store automatically, then remind you before the warranty runs out.',
+        ctaStart: th ? 'เริ่มต้นใช้งาน' : 'Get started',
+        haveAccount: th ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'Already have an account? Log in',
+      },
+      login: {
+        title: th ? 'เข้าสู่ระบบ' : 'Log in',
+        subtitle: th ? 'เข้าไปดูของที่ยังอยู่ในประกัน' : 'See what is still under warranty.',
+        emailLabel: th ? 'อีเมล' : 'Email', emailPh: 'you@example.com',
+        passLabel: th ? 'รหัสผ่าน' : 'Password', passPh: '••••••••',
+        forgot: th ? 'ลืมรหัสผ่าน?' : 'Forgot password?',
+        cta: th ? 'เข้าสู่ระบบ' : 'Log in',
+        noAccount: th ? 'ยังไม่มีบัญชี? สมัครสมาชิก' : 'No account yet? Sign up',
+      },
+      signup: {
+        title: th ? 'สมัครสมาชิก' : 'Create account',
+        subtitle: th ? 'เริ่มเก็บใบเสร็จได้ในไม่ถึงนาที' : 'Start saving receipts in under a minute.',
+        nameLabel: th ? 'ชื่อ-นามสกุล' : 'Full name', namePh: th ? 'สมชาย ใจดี' : 'Somchai Jaidee',
+        cta: th ? 'สร้างบัญชี' : 'Create account',
+        haveAccount: th ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'Already have an account? Log in',
+        terms: th ? 'การสร้างบัญชีถือว่ายอมรับเงื่อนไขการใช้งาน' : 'By creating an account, you agree to the Terms of Use.',
+      },
+      home: {
+        title: th ? 'หน้าหลัก' : 'Home',
+        searchPh: th ? 'ค้นหาสินค้าหรือร้านค้า' : 'Search item or store',
+        scanCta: th ? 'ถ่ายรูปใบเสร็จ' : 'Scan receipt',
+        groupReview: th ? 'ต้องตรวจสอบ' : 'Needs review',
+        groupExpiring: th ? 'ใกล้หมดประกัน' : 'Expiring soon',
+        groupActive: th ? 'ปกติ' : 'Active',
+        groupExpired: th ? 'หมดประกันแล้ว' : 'Expired',
+      },
+      detail: {
+        title: th ? 'รายละเอียด' : 'Details',
+        recordId: th ? 'รหัสรายการ' : 'Record ID',
+        product: th ? 'สินค้า' : 'Item', store: th ? 'ร้านค้า' : 'Store',
+        purchaseDate: th ? 'วันที่ซื้อ' : 'Purchase date',
+        warrantyPeriod: th ? 'ระยะเวลาประกัน' : 'Warranty period',
+        warrantyEnd: th ? 'วันหมดประกัน' : 'Warranty ends',
+        confidence: th ? 'ความมั่นใจของระบบอ่านข้อมูล' : 'OCR confidence',
+        addedAt: th ? 'เพิ่มรายการเมื่อ' : 'Added on',
+        editBtn: th ? 'แก้ไข' : 'Edit', exportBtn: th ? 'ส่งออก PDF' : 'Export PDF', deleteBtn: th ? 'ลบ' : 'Delete',
+        deleteConfirm: th ? 'ลบรายการนี้ใช่ไหม ข้อมูลจะหายถาวร' : 'Delete this item? This cannot be undone.',
+        deleteYes: th ? 'ลบเลย' : 'Delete', deleteCancel: th ? 'ยกเลิก' : 'Cancel',
+        lowConfidenceNote: th ? 'ความมั่นใจต่ำ แนะนำให้ตรวจสอบข้อมูลอีกครั้ง' : 'Low confidence — please double-check this information.',
+        monthsUnit: th ? 'เดือน' : 'months',
+      },
+      scan: {
+        titleNew: th ? 'ถ่ายรูปใบเสร็จ' : 'Scan receipt', titleEdit: th ? 'แก้ไขข้อมูล' : 'Edit item',
+        captureHint: th ? 'จัดใบเสร็จให้อยู่ในกรอบ ให้เห็นชื่อร้านและวันที่ชัดเจน' : 'Fit the receipt in frame — keep the store name and date clear.',
+        btnCamera: th ? 'ถ่ายรูป' : 'Take photo', btnGallery: th ? 'เลือกจากอัลบั้ม' : 'Choose from library',
+        galleryTitle: th ? 'เลือกรูปใบเสร็จ' : 'Choose a receipt photo',
+        galleryWarn: th ? 'แสงน้อย' : 'Low light',
+        processingText: th ? 'กำลังดึงวันที่ซื้อและชื่อร้านค้า...' : 'Reading purchase date and store...',
+        resultStoreLabel: th ? 'ชื่อร้านค้า' : 'Store name', resultDateLabel: th ? 'วันที่ซื้อ' : 'Purchase date',
+        resultProductLabel: th ? 'ชื่อสินค้า' : 'Item name', resultProductPh: th ? 'เช่น เครื่องดูดฝุ่นไร้สาย Xiaomi' : 'e.g. Xiaomi Cordless Vacuum',
+        resultWarrantyLabel: th ? 'ระยะเวลาประกัน' : 'Warranty length', resultEndPreview: th ? 'หมดประกัน' : 'Ends',
+        lowConfWarning: th ? 'ข้อมูลนี้อาจไม่ถูกต้อง กรุณาตรวจสอบก่อนบันทึก' : 'This might be inaccurate — please review before saving.',
+        retakeBtn: th ? 'ถ่ายใหม่' : 'Retake', saveBtn: th ? 'บันทึกรายการ' : 'Save item', updateBtn: th ? 'บันทึกการแก้ไข' : 'Save changes',
+        errorTitle: th ? 'อ่านข้อมูลไม่สำเร็จ' : 'Could not read the receipt',
+        errorBody: th ? 'ภาพอาจเบลอหรือแสงไม่พอ ลองถ่ายใหม่ในที่แสงสว่าง หรือกรอกข้อมูลเองก็ได้' : 'The photo may be blurry or too dark. Retake it in better light, or enter the details yourself.',
+        errorRetry: th ? 'ลองใหม่' : 'Try again', errorManual: th ? 'กรอกข้อมูลเอง' : 'Enter manually',
+        savedToast: th ? 'บันทึกแล้ว เราจะเตือนก่อนหมดประกัน 30 วัน' : 'Saved — we will remind you 30 days before it expires.',
+        exportingToast: th ? 'กำลังเตรียมไฟล์ PDF...' : 'Preparing your PDF...',
+        deletedToast: th ? 'ลบรายการแล้ว' : 'Item deleted',
+      },
+      notif: {
+        title: th ? 'การแจ้งเตือน' : 'Notifications', tabAll: th ? 'ทั้งหมด' : 'All', tabUnread: th ? 'ยังไม่อ่าน' : 'Unread',
+        emptyTitle: th ? 'ไม่มีการแจ้งเตือนใหม่' : 'No new notifications',
+        emptySubtitle: th ? 'คุณติดตามทุกอย่างล่าสุดแล้ว' : 'You are all caught up.',
+      },
+      settings: {
+        title: th ? 'ตั้งค่า' : 'Settings',
+        userName: th ? 'สมชาย ใจดี' : 'Somchai Jaidee', userEmail: 'somchai•••@gmail.com',
+        sectionNotif: th ? 'การแจ้งเตือน' : 'Notifications',
+        remindLabel: th ? 'แจ้งเตือนก่อนหมดประกัน' : 'Remind before expiry',
+        remind30: th ? '30 วัน' : '30 days', remind60: th ? '60 วัน' : '60 days',
+        backupLabel: th ? 'สำรองไฟล์อัตโนมัติ' : 'Auto-backup files',
+        backupDesc: th ? 'อัปโหลดสำเนาใบเสร็จขึ้นที่เก็บข้อมูลให้อัตโนมัติ' : 'Automatically upload a copy of each receipt.',
+        sectionLang: th ? 'ภาษา' : 'Language', sectionAccount: th ? 'บัญชี' : 'Account',
+        logout: th ? 'ออกจากระบบ' : 'Log out', deleteAccount: th ? 'ลบบัญชีถาวร' : 'Delete account permanently',
+        version: th ? 'ตู้เซฟประกัน เวอร์ชัน 1.0.0 (เดโม)' : 'Warranty Safe v1.0.0 (demo)',
+      },
+      empty: {
+        title: th ? 'ไม่พบรายการที่ค้นหา' : 'No matching items',
+        subtitle: th ? 'ลองค้นหาด้วยชื่อสินค้าหรือชื่อร้านค้าอื่น' : 'Try a different item or store name.',
+        clearBtn: th ? 'ล้างการค้นหา' : 'Clear search',
+      },
+      nav: { home: th ? 'หน้าหลัก' : 'Home', notif: th ? 'แจ้งเตือน' : 'Alerts', settings: th ? 'ตั้งค่า' : 'Settings' },
+      desktop: { title: th ? 'มุมมองเดสก์ท็อป' : 'Desktop view', backToMobile: th ? 'กลับไปมือถือ' : 'Back to mobile' },
+      common: { comingSoon: th ? 'ฟีเจอร์นี้จะมาเร็ว ๆ นี้' : 'This feature is coming soon.' },
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang;
+    const T = this.getT(lang);
+    const self = this;
+    const s = this.state;
+
+    const iconFor = (status) => status === 'expired' ? '#i-alert' : status === 'review' ? '#i-alert' : '#i-clock';
+
+    const enrichedAll = s.items.map(it => {
+      const status = this.statusFor(it);
+      const meta = this.statusMeta(status, lang);
+      const wEnd = this.warrantyEnd(it);
+      const dl = this.daysLeft(wEnd);
+      return {
+        ...it, status, statusLabel: meta.label, statusFg: meta.fg, statusBg: meta.bg,
+        warrantyEndLabel: this.fmtDate(wEnd, lang), purchaseDateLabel: this.fmtDate(it.purchaseDate, lang),
+        daysLeft: dl, daysLabel: this.daysLabelFor(dl, status, lang),
+        displayName: lang === 'th' ? it.nameTh : it.nameEn,
+        displayStore: lang === 'th' ? it.store : (it.storeEn || it.store),
+        addedAtLabel: this.fmtDateTime(it.addedAt, lang), sourceLabel: this.sourceLabel(it.source, lang),
+        lowConfidence: it.confidence != null && it.confidence < 70,
+        onOpen: () => self.openDetail(it.id),
+        onDeskSelect: () => self.set({ selectedId: it.id }),
+      };
+    });
+
+    const counts = { all: enrichedAll.length, active: 0, expiring: 0, expired: 0, review: 0 };
+    enrichedAll.forEach(it => counts[it.status]++);
+
+    const q = s.search.trim().toLowerCase();
+    const searched = q ? enrichedAll.filter(it => it.displayName.toLowerCase().includes(q) || it.displayStore.toLowerCase().includes(q)) : enrichedAll;
+    const grouped = { review: [], expiring: [], active: [], expired: [] };
+    searched.forEach(it => grouped[it.status].push(it));
+
+    const order = { review: 0, expiring: 1, active: 2, expired: 3 };
+    const notifSource = enrichedAll.filter(it => it.status !== 'active').sort((x, y) => (order[x.status] - order[y.status]) || (x.daysLeft - y.daysLeft));
+    const notifications = notifSource.map(it => {
+      let title, subtitle;
+      if (it.status === 'expiring') {
+        title = lang === 'th' ? ('ประกัน' + it.displayName + 'ใกล้หมดอายุ') : (it.displayName + ' warranty is expiring soon');
+        subtitle = lang === 'th' ? ('เหลือเวลาอีก ' + it.daysLeft + ' วัน ประกันหมด ' + it.warrantyEndLabel) : (it.daysLeft + ' days left, ends ' + it.warrantyEndLabel);
+      } else if (it.status === 'expired') {
+        title = lang === 'th' ? ('ประกัน' + it.displayName + 'หมดอายุแล้ว') : (it.displayName + ' warranty has expired');
+        subtitle = lang === 'th' ? ('หมดประกันไปเมื่อ ' + it.warrantyEndLabel + ' อาจเคลมไม่ได้แล้ว') : ('Ended ' + it.warrantyEndLabel + ', may no longer be claimable');
+      } else {
+        title = lang === 'th' ? ('ต้องตรวจสอบข้อมูล ' + it.displayName) : (it.displayName + ' needs a quick review');
+        subtitle = lang === 'th' ? ('ระบบอ่านข้อมูลได้ไม่ชัดเจน ความมั่นใจ ' + it.confidence + '%') : ('Low OCR confidence at ' + it.confidence + '%');
+      }
+      const read = !!s.notifRead[it.id];
+      const meta = this.statusMeta(it.status, lang);
+      return { id: 'notif-' + it.id, itemId: it.id, tone: it.status, title, subtitle, timeLabel: it.addedAtLabel, read,
+        iconBg: meta.bg, iconFg: meta.fg, iconHref: iconFor(it.status),
+        onClick: () => { self.markNotifRead(it.id); self.openDetail(it.id); } };
+    });
+    const unreadCount = notifications.filter(n => !n.read).length;
+    const notifFiltered = s.notifFilter === 'unread' ? notifications.filter(n => !n.read) : notifications;
+
+    const selectedItem = enrichedAll.find(it => it.id === s.selectedId) || null;
+
+    const tier = (c) => c == null ? null : c >= 90 ? 'good' : c >= 70 ? 'warn' : 'bad';
+    const draftRaw = s.scanDraft;
+    const draft = draftRaw ? { ...draftRaw, storeConfTier: tier(draftRaw.storeConfidence), dateConfTier: tier(draftRaw.dateConfidence) } : null;
+    const warrantyPreview = draft && draft.purchaseDate ? this.fmtDate(this.addMonths(draft.purchaseDate, draft.warrantyMonths), lang) : '';
+    const draftLowConf = !!(draft && ((draft.storeConfidence != null && draft.storeConfidence < 70) || (draft.dateConfidence != null && draft.dateConfidence < 70)));
+
+    const toastMap = { saved: T.scan.savedToast, exporting: T.scan.exportingToast, deleted: T.scan.deletedToast, comingSoon: T.common.comingSoon };
+    const toast = s.toast ? { text: toastMap[s.toast.msgKey] || '' } : null;
+
+    const summaryLabel = lang === 'th' ? (counts.all + ' รายการ, ใกล้หมดประกัน ' + counts.expiring + ' รายการ') : (counts.all + ' items, ' + counts.expiring + ' expiring soon');
+
+    const isEditing = !!s.editingId;
+    const canSaveDraft = !!(draft && draft.product && draft.product.trim());
+    const saveDisabled = !canSaveDraft;
+    const saveBtnOpacity = canSaveDraft ? 1 : 0.5;
+
+    return {
+      lang, T,
+      screen: s.screen, viewport: s.viewport, desktopPane: s.desktopPane,
+      isOnboarding: s.screen === 'onboarding', isLogin: s.screen === 'login', isSignup: s.screen === 'signup',
+      isHome: s.screen === 'home', isDetail: s.screen === 'detail', isScan: s.screen === 'scan',
+      isNotifications: s.screen === 'notifications', isSettings: s.screen === 'settings',
+      isMobile: s.viewport === 'mobile', isDesktop: s.viewport === 'desktop',
+      scanIsCapture: s.scanStep === 'capture', scanIsGallery: s.scanStep === 'gallery',
+      scanIsProcessing: s.scanStep === 'processing', scanIsResult: s.scanStep === 'result', scanIsError: s.scanStep === 'error',
+      isEditing, saveDisabled, saveBtnOpacity,
+      saveBtnLabel: isEditing ? T.scan.updateBtn : T.scan.saveBtn,
+      deskIsHome: s.desktopPane === 'home', deskIsNotif: s.desktopPane === 'notifications', deskIsSettings: s.desktopPane === 'settings',
+      deskHomeBg: s.desktopPane === 'home' ? 'rgba(201,162,39,0.16)' : 'transparent', deskHomeFg: s.desktopPane === 'home' ? '#E7D9AE' : '#B9C2CC',
+      deskNotifBg: s.desktopPane === 'notifications' ? 'rgba(201,162,39,0.16)' : 'transparent', deskNotifFg: s.desktopPane === 'notifications' ? '#E7D9AE' : '#B9C2CC',
+      deskSettingsBg: s.desktopPane === 'settings' ? 'rgba(201,162,39,0.16)' : 'transparent', deskSettingsFg: s.desktopPane === 'settings' ? '#E7D9AE' : '#B9C2CC',
+
+      search: s.search, notifFilter: s.notifFilter,
+      allItems: enrichedAll, grouped, counts, summaryLabel,
+      hasReview: grouped.review.length > 0, hasExpiring: grouped.expiring.length > 0, hasActive: grouped.active.length > 0, hasExpired: grouped.expired.length > 0,
+      searchEmpty: searched.length === 0 && s.search.trim() !== '',
+      notifications: notifFiltered, notifEmpty: notifFiltered.length === 0, unreadCount,
+      notifAllBg: s.notifFilter === 'all' ? '#0F2A44' : '#fff', notifAllFg: s.notifFilter === 'all' ? '#fff' : '#16232E',
+      notifUnreadBg: s.notifFilter === 'unread' ? '#0F2A44' : '#fff', notifUnreadFg: s.notifFilter === 'unread' ? '#fff' : '#16232E',
+      selectedItem, confirmDeleteId: s.confirmDeleteId,
+      draft, warrantyPreview, draftLowConf,
+      toast, remindDays: s.remindDays, autoBackup: s.autoBackup,
+      remind30Bg: s.remindDays === 30 ? '#0F2A44' : '#fff', remind30Fg: s.remindDays === 30 ? '#fff' : '#16232E',
+      remind60Bg: s.remindDays === 60 ? '#0F2A44' : '#fff', remind60Fg: s.remindDays === 60 ? '#fff' : '#16232E',
+      backupTrackBg: s.autoBackup ? '#0F2A44' : '#D8DDE1', backupKnobPos: s.autoBackup ? '21px' : '3px',
+      thBg: lang === 'th' ? '#0F2A44' : 'transparent', thFg: lang === 'th' ? '#fff' : '#16232E',
+      enBg: lang === 'en' ? '#0F2A44' : 'transparent', enFg: lang === 'en' ? '#fff' : '#16232E',
+      userInitials: lang === 'th' ? 'สจ' : 'SJ',
+
+      goOnboarding: () => self.go('onboarding'), goLogin: () => self.go('login'), goSignup: () => self.go('signup'),
+      doLogin: () => self.login(), doSignup: () => self.login(),
+      startScanFn: () => self.startScan(), cancelScan: () => self.go('home'),
+      captureGoodFn: () => self.captureGood('camera'), openGallery: () => self.set({ scanStep: 'gallery' }),
+      galleryPick1: () => self.captureGood('gallery'), galleryPickBad: () => self.captureBad(),
+      backToCapture: () => self.set({ scanStep: 'capture' }), fallbackManualFn: () => self.fallbackManual(),
+      retryFromError: () => self.set({ scanStep: 'capture' }),
+      setDraftStore: (e) => self.updateDraft({ store: e.target.value, storeEn: e.target.value }),
+      setDraftDate: (e) => self.updateDraft({ purchaseDate: e.target.value }),
+      setDraftProduct: (e) => self.updateDraft({ product: e.target.value }),
+      setDraftMonths: (e) => self.updateDraft({ warrantyMonths: Number(e.target.value) }),
+      saveDraftFn: () => self.saveDraft(),
+      backFromDetail: () => self.go('home'),
+      askDeleteFn: () => self.askDelete(), cancelDeleteFn: () => self.cancelDelete(), confirmDeleteFn: () => self.confirmDelete(),
+      editItemFn: () => self.editItem(s.selectedId), exportFn: () => self.exportItem(),
+      setSearchFn: (e) => self.set({ search: e.target.value }), clearSearchFn: () => self.set({ search: '' }),
+      setNotifAll: () => self.set({ notifFilter: 'all' }), setNotifUnread: () => self.set({ notifFilter: 'unread' }),
+      setRemind30: () => self.setRemindDays(30), setRemind60: () => self.setRemindDays(60),
+      toggleBackupFn: () => self.toggleBackup(), logoutFn: () => self.logout(),
+      navHome: () => self.go('home'), navNotif: () => self.go('notifications'), navSettings: () => self.go('settings'),
+      setDesktopView: () => self.set({ viewport: 'desktop' }), setMobileView: () => self.set({ viewport: 'mobile' }),
+      deskGoHome: () => self.set({ desktopPane: 'home' }), deskGoNotif: () => self.set({ desktopPane: 'notifications' }), deskGoSettings: () => self.set({ desktopPane: 'settings' }),
+      deskClosePanel: () => self.set({ selectedId: null }),
+      toggleLangFn: () => self.toggleLang(), comingSoonFn: () => self.comingSoon(),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
