@@ -78,7 +78,7 @@
 
 | หน้าหลัก | เพิ่มรายการ | ตั้งค่า |
 | --- | --- | --- |
-| ![หน้าหลัก Warranty Safe](screenshots/receipt-vault-home.png) | ![เพิ่มรายการ Warranty Safe](screenshots/receipt-vault-add-edit.png) | ![ตั้งค่า Warranty Safe](screenshots/receipt-vault-settings.png) |
+| ![หน้าหลัก Warranty Safe](screenshots/receipt-vault-home-th.png) | ![เพิ่มรายการ Warranty Safe](screenshots/receipt-vault-add-edit-th.png) | ![ตั้งค่า Warranty Safe](screenshots/receipt-vault-settings-th.png) |
 
 ## คลังโค้ด
 
